@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>GM Alex Settings</title>
+  <style>
+    :root {
+      --bg-color: #0f0f11;
+      --card-bg: #1a1a1f;
+      --input-bg: #27272f;
+      --text-color: #e0e0e0;
+      --accent-color: #a855f7;
+      /* Purple */
+      --accent-hover: #9333ea;
+      --danger-color: #ef4444;
+      --border-color: #33333f;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-color);
+    }
+
+    h1 {
+      font-size: 24px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #ccc;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Info Boxes */
+    .info-box {
+      background: rgba(168, 85, 247, 0.1);
+      border-left: 4px solid var(--accent-color);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #d8b4fe;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    .info-box code {
+      background: rgba(168, 85, 247, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fff;
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    /* List */
+    .phrase-list {
+      list-style: none;
+      padding: 0;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+      /* Firefox */
+      scrollbar-color: var(--border-color) transparent;
+      padding-right: 4px;
+    }
+
+    .phrase-list::-webkit-scrollbar {
+      width: 10px;
+      /* Wider scrollbar */
+    }
+
+    .phrase-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      /* Slight track background */
+      border-radius: 5px;
+    }
+
+    .phrase-list::-webkit-scrollbar-thumb {
+      background-color: var(--border-color);
+      border-radius: 5px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    .phrase-list::-webkit-scrollbar-thumb:hover {
+      background-color: #666;
+    }
+
+    .phrase-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--input-bg);
+      margin-bottom: 8px;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+      /* Removed transform */
+      border: 1px solid transparent;
+    }
+
+    .phrase-item:hover {
+      /* transform: translateX(2px); REMOVED */
+      background-color: #2f2f38;
+      border-color: var(--border-color);
+    }
+
+    .phrase-text {
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      color: #666;
+      cursor: pointer;
+      margin-left: 10px;
+      font-size: 18px;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .remove-btn:hover {
+      color: var(--danger-color);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Add Section */
+    .add-section {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--input-bg);
+      color: #fff;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-color);
+    }
+
+    button {
+      padding: 0 24px;
+      background: var(--accent-color);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>GM Alex Settings</h1>
+
+    <div class="info-box">
+      <span style="margin-right:8px">📅</span>
+      Add <code>{day}</code> anywhere in the message to replace with the current day of the week.<br>
+      For example, if today is Monday, then <i>"Happy {day}!"</i> will become <i>"Happy Monday!"</i>
+    </div>
+
+    <div class="info-box">
+      <span style="margin-right:8px">👤</span>
+      Add <code>{name}</code> anywhere in the message to add the username.
+    </div>
+
+    <h2>GM Phrases</h2>
+    <ul id="gm-list" class="phrase-list"></ul>
+
+    <div class="add-section">
+      <input type="text" id="new-gm" placeholder="Type a new GM phrase...">
+      <button id="add-gm-btn">Add</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>
